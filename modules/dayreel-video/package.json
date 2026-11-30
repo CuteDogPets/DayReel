@@ -1,0 +1,9 @@
+{
+  "name": "dayreel-video",
+  "version": "1.0.0",
+  "description": "Native video trimming and montage export for DayReel",
+  "main": "index",
+  "license": "MIT",
+  "author": "DayReel",
+  "homepage": "https://example.com/dayreel"
+}

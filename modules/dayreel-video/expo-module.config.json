@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["DayreelVideoModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.dayreelvideo.DayreelVideoModule"]
+  }
+}
