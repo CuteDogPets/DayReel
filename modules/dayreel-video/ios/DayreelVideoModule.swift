@@ -26,7 +26,18 @@ public class DayreelVideoModule: Module {
       Self.export(composition, videoComposition: nil, preset: AVAssetExportPreset1920x1080, to: outputPath, promise: promise)
     }
 
-    AsyncFunction("composeMontage") { (inputPaths: [String], clipMs: Double, width: Int, height: Int, outputPath: String, promise: Promise) in
+    // iOS: clips, size and pace are applied. Filters, text and music are Android-only for now.
+    AsyncFunction("composeMontage") { (specJson: String, outputPath: String, promise: Promise) in
+      guard let data = specJson.data(using: .utf8),
+            let spec = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+            let clips = spec["clips"] as? [[String: Any]] else {
+        promise.reject("E_MONTAGE", "Invalid montage spec")
+        return
+      }
+      let inputPaths = clips.compactMap { $0["path"] as? String }
+      let clipMs = (spec["clipMs"] as? Double) ?? 1000
+      let width = (spec["width"] as? Int) ?? 1080
+      let height = (spec["height"] as? Int) ?? 1920
       let composition = AVMutableComposition()
       guard let track = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else {
         promise.reject("E_MONTAGE", "Could not create track")
